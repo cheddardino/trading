@@ -1,0 +1,46 @@
+# Railway deployment configuration
+# Docs: https://docs.railway.app/reference/config-as-code
+
+[build]
+builder = "NIXPACKS"
+buildCommand = "pip install -r requirements.txt"
+
+# ─── Sunday Optimizer (runs every Sunday at 06:00 UTC) ───────────────────────
+[[services]]
+name = "sunday-optimizer"
+[services.deploy]
+startCommand = "python -m optimizer.main"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+[services.cron]
+schedule = "0 6 * * 0"
+
+# ─── EOD Monitor (weekdays at 21:30 UTC ≈ 4:30 PM ET) ────────────────────────
+[[services]]
+name = "eod-monitor"
+[services.deploy]
+startCommand = "python -m monitor.main eod"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+[services.cron]
+schedule = "30 21 * * 1-5"
+
+# ─── Sunday Monitor (Sunday at 08:00 UTC, after optimizer) ───────────────────
+[[services]]
+name = "sunday-monitor"
+[services.deploy]
+startCommand = "python -m monitor.main sunday"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+[services.cron]
+schedule = "0 8 * * 0"
+
+# ─── Live Trader (runs continuously on weekdays) ─────────────────────────────
+[[services]]
+name = "live-trader"
+[services.deploy]
+startCommand = "python -m trader.main"
+restartPolicyType = "ALWAYS"

@@ -1,0 +1,31 @@
+# Core
+python-dotenv==1.0.1
+httpx==0.27.0
+
+# Alpaca
+alpaca-py==0.26.0
+
+# Optimization & Backtesting
+optuna==3.6.1
+vectorbt==0.26.2
+pandas==2.2.2
+numpy==1.26.4
+scipy==1.13.0
+
+# Database
+supabase==2.5.1
+
+# Templating (NinjaScript bridge)
+Jinja2==3.1.4
+
+# Notifications
+python-telegram-bot==21.3
+
+# Scheduling / RSS
+feedparser==6.0.11
+apscheduler==3.10.4
+
+# Logging & utilities
+structlog==24.2.0
+tenacity==8.3.0
+pytz==2024.1
